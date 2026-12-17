@@ -42,6 +42,16 @@ const PORT = process.env.PORT || 3000;
 // req.ip (rate-limit keying) and req.secure (secure cookies). Do NOT use `true`.
 app.set('trust proxy', 1);
 
+// lvbattleleague.com is the canonical host. Send www there permanently, keeping
+// the path and query. The target is hardcoded, never built from the Host header.
+const CANONICAL_ORIGIN = 'https://lvbattleleague.com';
+app.use((req, res, next) => {
+    if (req.hostname.toLowerCase() === 'www.lvbattleleague.com') {
+        return res.redirect(301, CANONICAL_ORIGIN + req.originalUrl);
+    }
+    next();
+});
+
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
