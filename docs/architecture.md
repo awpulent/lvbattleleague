@@ -85,7 +85,8 @@ Migrations are the source of truth for schema changes.
 
 ## Request flow
 
-`server.js` applies, in order: Helmet (with `crossOriginResourcePolicy:
+`server.js` applies, in order: a 301 from `www.lvbattleleague.com` to
+`https://lvbattleleague.com` (path and query kept), Helmet (with `crossOriginResourcePolicy:
 cross-origin` so the OBS browser source can fetch API JSON, and `img-src` opened to
 images.start.gg for the character icons on player pages), a global 120
 req/min limit, CORS headers on `/api`, 32 KB body limits, signed cookies, then
