@@ -4,6 +4,14 @@ const { getSeasons, getActiveSeason, getStandings, getWeekResults, getSeasonStat
 const { getSeasonSponsor } = require('../queries/sponsors');
 const pool = require('../db/pool');
 
+// Non-expiring Discord invite. A 302 rather than a 301, so browsers don't cache
+// the target and the invite can be swapped here without stale redirects.
+const DISCORD_INVITE_URL = 'https://discord.com/invite/knwke9yjAN';
+
+router.get('/discord', (req, res) => {
+    res.redirect(302, DISCORD_INVITE_URL);
+});
+
 router.get('/', async (req, res) => {
     try {
         const seasons = await getSeasons();
